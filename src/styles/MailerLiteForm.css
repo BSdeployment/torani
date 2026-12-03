@@ -319,3 +319,79 @@
   font-size: 13px;
   line-height: 1.8;
 }
+
+/* הרשמה דרך וואטסאפ */
+
+.newsletter-whatsapp {
+  margin-top: 20px;
+  padding: 18px 20px;
+  text-align: center;
+  background: #f4f6fb;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+}
+
+.newsletter-whatsapp__title {
+  display: block;
+  margin-bottom: 7px;
+  color: #294c78;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.newsletter-whatsapp p {
+  margin: 0 0 14px;
+  color: #71809a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.newsletter-whatsapp p strong {
+  color: #345477;
+}
+
+.newsletter-whatsapp__phone {
+  color: #4053ad;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
+.newsletter-whatsapp__phone:hover {
+  text-decoration: underline;
+}
+
+.newsletter-whatsapp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #4053ad;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.newsletter-whatsapp__btn:hover {
+  background: #f0f3ff;
+  border-color: #5067b9;
+  color: #30438f;
+}
+
+@media (max-width: 600px) {
+  .newsletter-whatsapp {
+    padding: 16px 14px;
+  }
+
+  .newsletter-whatsapp__btn {
+    width: 100%;
+  }
+}

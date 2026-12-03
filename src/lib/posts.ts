@@ -5,6 +5,7 @@ import { markdownToHtml } from "./markdown";
 import { stripMarkdown } from "./markdown-text";
 import type { PostMeta } from "./post-utils";
 import { buildSlug } from "./slug.mjs";
+import { siteConfig } from "../config/site";
 
 export type { PostMeta };
 export { shortExcerpt } from "./post-utils";
@@ -32,7 +33,7 @@ function listPostFiles(dir = POSTS_DIR): string[] {
 export type Post = PostMeta & { html: string };
 
 /** מאמר טעון: מטא-דאטה, תוכן ה-Markdown, התיקיות שמעליו (= נושא ותתי-נושאים) וסדר ידני אופציונלי */
-type LoadedPost = { meta: PostMeta; content: string; topicPath: string[]; order?: number };
+type LoadedPost = { meta: PostMeta; content: string; topicPath: string[]; order?: number; isShort: boolean };
 
 function toIsoDate(value: unknown, fallback: string): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
@@ -60,10 +61,14 @@ function readPostFile(file: string): LoadedPost | null {
     frontmatterSlug: typeof data.slug === "string" ? data.slug : undefined,
   });
 
+  // שמות התיקיות שבין content/posts לקובץ = נושא ראשי, תת-נושא וכו'
+  const topicPath = path.dirname(file).split(/[\\/]/).filter((part) => part && part !== ".");
+
   return {
     content,
-    // שמות התיקיות שבין content/posts לקובץ = נושא ראשי, תת-נושא וכו'
-    topicPath: path.dirname(file).split(/[\\/]/).filter((part) => part && part !== "."),
+    topicPath,
+    // פוסט קצר (content/posts/קצרים): מופיע בספריית התוכן ובטאב "קצרים", אך לא במאמרים
+    isShort: topicPath[0] === siteConfig.shortsFolder,
     order: typeof data.order === "number" ? data.order : undefined,
     meta: {
       slug,
@@ -99,12 +104,13 @@ function loadAll() {
 /** כל המאמרים (מטא-דאטה בלבד), מהחדש לישן לפי תאריך הפוסט – ללא קשר לתיקייה */
 export function getAllPosts(): PostMeta[] {
   return loadAll()
+    .filter((p) => !p.isShort)
     .map((p) => p.meta)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug, "he")));
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const found = loadAll().find((p) => p.meta.slug === slug);
+  const found = loadAll().find((p) => !p.isShort && p.meta.slug === slug);
   return found ? { ...found.meta, html: await markdownToHtml(found.content) } : null;
 }
 

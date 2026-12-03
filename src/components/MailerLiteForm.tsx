@@ -91,8 +91,9 @@ export default function MailerLiteForm() {
         <span className="newsletter-text">
           <strong>הרשמה לרשימת התפוצה</strong>
           <small>
-            קבלו את העלון השבועי ישירות למייל שלכם
+           לקבלת העלון השבועי ומסר נוסף מדי שבוע, במייל או בוואטסאפ הרשמו כאן
           </small>
+         
         </span>
 
         <span className="newsletter-arrow">
@@ -167,7 +168,30 @@ export default function MailerLiteForm() {
               <p className="newsletter-note">
                 שימו לב: ייתכן שהמייל יגיע לתיקיית הספאם.
               </p>
+                     
+              {/* ▼▼▼ חדש: הרשמה דרך וואטסאפ ▼▼▼ */}
+              <div className="newsletter-whatsapp">
+                <strong className="newsletter-whatsapp__title">אפשר גם בוואטסאפ</strong>
+                <p>
+                  ניתן להירשם לקבלת העלון גם במסר קצר בוואטסאפ: שלחו למספר{" "}
+                  <a href="tel:0583253532" dir="ltr" className="newsletter-whatsapp__phone">
+                    058-325-3532
+                  </a>{" "}
+                  את ההודעה <strong>רשימת תפוצה</strong>.
+                </p>
+                <a
+                  className="newsletter-whatsapp__btn"
+                  href={`https://wa.me/972583253532?text=${encodeURIComponent("רשימת תפוצה")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  שליחת ההודעה בוואטסאפ
+                </a>
+              </div>
+              {/* ▲▲▲ סוף החלק החדש ▲▲▲ */}
             </div>
+
+           
 
           ) : (
 

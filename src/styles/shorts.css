@@ -1,0 +1,80 @@
+/* === קצרים (/shorts) – נשען על המשתנים והרכיבים של library.css (.lib-*) === */
+
+.shorts-filters { display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 1.5rem; }
+.shorts-filters__label { font-size: 0.9rem; font-weight: 600; color: var(--lib-muted); margin-bottom: 0.5rem; }
+.shorts-filters__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.shorts-filters__count { color: var(--lib-muted); font-weight: 500; }
+
+.shorts-search { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.shorts-search .lib-field { flex: 1 1 300px; min-width: 0; }
+
+/* בוחר אפשרות חיפוש (segmented) */
+.shorts-seg { display: inline-flex; border: 1px solid var(--lib-outline-strong); border-radius: 20px; overflow: hidden; }
+.shorts-seg__item {
+  position: relative; display: inline-flex; align-items: center; gap: 0.35rem;
+  min-height: 40px; padding: 0 1.1rem;
+  font-size: 0.93rem; font-weight: 500; color: var(--lib-text); cursor: pointer; user-select: none;
+  transition: background 0.15s;
+}
+.shorts-seg__item + .shorts-seg__item { border-inline-start: 1px solid var(--lib-outline-strong); }
+.shorts-seg__item input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.shorts-seg__item:hover { background: color-mix(in srgb, var(--lib-primary) 8%, transparent); }
+.shorts-seg__item.is-checked { background: var(--lib-container); color: var(--lib-on-container); font-weight: 700; }
+.shorts-seg__item:focus-within { outline: 2px solid var(--lib-primary); outline-offset: -2px; }
+
+/* תגיות לסינון */
+.shorts-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.shorts-tag {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  min-height: 36px; padding: 0 0.9rem;
+  border: 1px solid var(--lib-outline-strong); border-radius: 10px;
+  background: transparent; color: var(--lib-text);
+  font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.shorts-tag:hover { background: color-mix(in srgb, var(--lib-primary) 8%, transparent); }
+.shorts-tag.is-checked { background: var(--lib-container); border-color: transparent; color: var(--lib-on-container); font-weight: 600; }
+.shorts-tag__count { font-size: 0.75rem; opacity: 0.7; }
+
+/* גריד כרטיסים: 3 בשורה, 2 בטאבלט, 1 במובייל */
+.shorts-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.shorts-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--lib-surface); border: 1px solid var(--lib-outline);
+  border-radius: 20px; box-shadow: var(--lib-e1);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.shorts-card:hover { box-shadow: var(--lib-e2); transform: translateY(-2px); }
+.shorts-card__img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; background: var(--lib-container); }
+.shorts-card__body { display: flex; flex: 1; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.25rem 1.25rem; }
+.shorts-card__title { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+.shorts-card__link { color: var(--lib-primary); }
+.shorts-card__link::after { content: ""; position: absolute; inset: 0; } /* כל הכרטיס לחיץ */
+.shorts-card__link:focus-visible { outline: none; }
+.shorts-card:has(.shorts-card__link:focus-visible) { outline: 2px solid var(--lib-primary); outline-offset: 2px; }
+.shorts-card .hebrew-date { font-size: 0.85rem; padding-bottom: 0.35rem; color: var(--lib-muted); font-weight: 600; }
+.shorts-card__excerpt {
+  line-height: 1.7; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.shorts-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.75rem; }
+.shorts-card__tags .tag { margin: 0; }
+
+/* עמוד פוסט קצר */
+.shorts-post.lib { padding: 0; max-width: none; }
+.shorts-back { margin-bottom: 0.75rem; margin-inline-start: -0.9rem; }
+.shorts-post__img { display: block; width: 100%; max-height: 340px; object-fit: cover; border-radius: 16px; margin-bottom: 1.5rem; }
+
+@media (max-width: 900px) {
+  .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .shorts-grid { grid-template-columns: minmax(0, 1fr); }
+  .shorts-seg { width: 100%; }
+  .shorts-seg__item { flex: 1; justify-content: center; }
+  .shorts-filters__foot .lib-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shorts-card, .shorts-tag, .shorts-seg__item { transition: none; }
+  .shorts-card:hover { transform: none; }
+}

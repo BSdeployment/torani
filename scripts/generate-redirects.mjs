@@ -22,6 +22,7 @@ function walk(dir) {
 
 const lines = [];
 for (const full of walk(postsDir)) {
+    if (path.relative(postsDir, full).split(path.sep)[0] === "קצרים") continue;
   const m = /^(?:(\d{4}-\d{2}-\d{2})-)?(.+)\.mdx?$/.exec(path.basename(full));
   if (!m) continue;
   const { data } = matter(fs.readFileSync(full, "utf8"));
