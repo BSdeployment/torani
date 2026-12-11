@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Serene blue sky above flowing hills">
+<defs>
+<linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#397fc5"/><stop offset=".55" stop-color="#91c8ec"/><stop offset="1" stop-color="#e3f4fa"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hill" x2="1" y2=".7"><stop stop-color="#548fc5"/><stop offset="1" stop-color="#b5e0f1"/></linearGradient>
+<linearGradient id="front" x2="1" y2=".3"><stop stop-color="#326ca8"/><stop offset="1" stop-color="#73b5d8"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+<ellipse cx="870" cy="130" rx="260" ry="220" fill="url(#light)"/>
+<circle cx="870" cy="130" r="48" fill="#f4fbff" opacity=".83"/>
+<g fill="#f5fbff" opacity=".65"><path d="M90 142c-30 0-35-32-9-43 12-5 24-3 34 3 9-35 57-43 77-13 24-12 52 5 50 26 34-5 44 27 14 27z"/><path d="M970 220c-25 0-28-24-7-33 9-4 20-3 29 2 10-28 47-32 64-8 20-10 43 4 41 20 27-3 33 19 9 19z"/><path d="M410 75c-17 0-19-17-4-23 7-3 15-2 21 2 7-20 34-24 46-6 14-7 30 3 29 14 19-2 24 13 6 13z"/></g>
+<path d="M0 330Q140 250 290 310T590 320Q760 220 920 288T1200 270V480H0Z" fill="#c5e5f3"/>
+<path d="M0 369Q170 285 345 361T690 351Q890 260 1200 350V480H0Z" fill="url(#hill)"/>
+<path d="M0 420Q210 335 420 410T800 402Q1010 325 1200 393V480H0Z" fill="#79b5d8"/>
+<path d="M0 450Q180 380 390 448T770 443Q1000 378 1200 429V480H0Z" fill="url(#front)"/>
+<g fill="none" stroke="#386e9b" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M580 150q10-9 20 0 10-9 20 0"/><path d="M635 122q7-6 14 0 7-6 14 0"/><path d="M548 119q6-5 12 0 6-5 12 0"/></g>
+</svg>
